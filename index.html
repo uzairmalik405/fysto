@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Fysto — Clothes & Apparel</title>
+  <meta name="description" content="Fysto — stylish clothes for everyone" />
+  <style>
+    :root{
+      --accent:#ff6b6b;
+      --bg:#f7f7f8;
+      --text:#222;
+      --muted:#6b6b6b;
+      --card:#fff;
+      --radius:14px;
+      font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased}
+    .container{max-width:1100px;margin:32px auto;padding:0 20px}
+    header{display:flex;align-items:center;justify-content:space-between;gap:16px}
+    .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit}
+    .logo{width:44px;height:44px;border-radius:10px;background:linear-gradient(135deg,var(--accent),#ff9a9e);display:flex;align-items:center;justify-content:center;font-weight:700;color:white}
+    nav a{margin-left:16px;text-decoration:none;color:var(--muted);font-weight:600}
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:28px;margin:28px 0;align-items:center}
+    .hero-card{background:var(--card);padding:28px;border-radius:var(--radius);box-shadow:0 6px 24px rgba(20,20,30,0.06)}
+    h1{margin:0 0 12px;font-size:28px}
+    p.lead{margin:0;color:var(--muted)}
+    .cta{display:inline-block;margin-top:16px;padding:12px 18px;border-radius:12px;background:var(--accent);color:#fff;text-decoration:none;font-weight:700}
+    .products{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin-top:20px}
+    .card{background:var(--card);border-radius:12px;padding:12px;box-shadow:0 6px 18px rgba(10,10,20,0.04)}
+    .product-img{width:100%;height:220px;border-radius:10px;object-fit:cover;background:#eee}
+    .price{font-weight:800}
+    footer{margin:36px 0;color:var(--muted);text-align:center}
+    /* simple editor panel (for quick customization) */
+    .editor{margin-top:18px;background:#fff;padding:12px;border-radius:10px;box-shadow:0 6px 18px rgba(10,10,20,0.03)}
+    label{display:block;font-size:13px;margin:8px 0 6px;color:var(--muted)}
+    input[type="text"], textarea, select{width:100%;padding:10px;border-radius:8px;border:1px solid #eee}
+    .flex{display:flex;gap:8px;align-items:center}
+    .small{font-size:13px;color:var(--muted)}
+    @media (max-width:880px){ .hero{grid-template-columns:1fr} }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <a class="brand" href="#">
+        <div class="logo">F</div>
+        <div>
+          <div style="font-weight:800">Fysto</div>
+          <div style="font-size:13px;color:var(--muted)">Clothes & Apparel</div>
+        </div>
+      </a>
+      <nav>
+        <a href="#products">Products</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="hero-card">
+        <h1 id="siteTitle">Fresh styles for everyday wear</h1>
+        <p class="lead" id="siteTag">Modern, comfortable clothing — designed for life.</p>
+        <a class="cta" href="#products">Shop Now</a>
+
+        <div class="editor" aria-hidden="false">
+          <div style="font-weight:700">Quick customizer</div>
+          <label>Site headline</label>
+          <input id="inputTitle" type="text" value="Fresh styles for everyday wear" />
+          <label>Tagline</label>
+          <input id="inputTag" type="text" value="Modern, comfortable clothing — designed for life." />
+          <label>Accent color (hex)</label>
+          <input id="inputAccent" type="text" value="#ff6b6b" />
+          <div style="margin-top:8px" class="flex">
+            <button id="applyBtn" style="padding:10px 12px;border-radius:8px;border:none;background:var(--accent);color:white;font-weight:700">Apply</button>
+            <button id="resetBtn" style="padding:10px 12px;border-radius:8px;border:1px solid #eee;background:white">Reset</button>
+            <div class="small">Tip: Use this panel to change text & accent color — changes happen instantly.</div>
+          </div>
+        </div>
+
+      </div>
+
+      <div>
+        <div class="card" style="text-align:center">
+          <img class="product-img" src="https://images.unsplash.com/photo-1520975911206-9de3f95b3d89?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="Clothing sample" />
+          <h3 style="margin:12px 0">Summer Linen Shirt</h3>
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div><span class="price">$29</span> <span class="small" style="margin-left:6px;color:var(--muted)">• XS–XL</span></div>
+            <a class="cta" href="#products" style="padding:8px 12px;border-radius:10px;font-weight:700;font-size:13px">View</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="products">
+      <h2 style="margin:0 0 12px">Featured products</h2>
+      <div class="products" id="productGrid">
+        <!-- Products added by script -->
+      </div>
+    </section>
+
+    <section id="about" style="margin-top:26px">
+      <h3>About Fysto</h3>
+      <p id="aboutText" style="color:var(--muted)">Fysto is a small online clothing brand focused on comfortable, stylish wardrobe essentials. This is a starter template — edit the content and images to match your catalog.</p>
+    </section>
+
+    <section id="contact" style="margin-top:18px">
+      <h3>Contact</h3>
+      <p class="small">Email: <span id="contactEmail">hello@fysto.co</span></p>
+    </section>
+
+    <footer>
+      &copy; <span id="year"></span> Fysto — All rights reserved.
+    </footer>
+  </div>
+
+<script>
+  // Basic JS to allow quick editing and manage products locally.
+  const defaultProducts = [
+    {id:1,title:'Relaxed Tee',price:'$19',img:'https://images.unsplash.com/photo-1541099649105-f69ad21f3246?q=80&w=1200&auto=format&fit=crop'},
+    {id:2,title:'Classic Jeans',price:'$49',img:'https://images.unsplash.com/photo-1520975911206-9de3f95b3d89?q=80&w=1200&auto=format&fit=crop'},
+    {id:3,title:'Cozy Hoodie',price:'$39',img:'https://images.unsplash.com/photo-1541099649105-f69ad21f3246?q=80&w=1200&auto=format&fit=crop'},
+    {id:4,title:'Summer Dress',price:'$59',img:'https://images.unsplash.com/photo-1503342452485-86f7c1c1c6b0?q=80&w=1200&auto=format&fit=crop'}
+  ];
+
+  const productGrid = document.getElementById('productGrid');
+  function renderProducts(items){
+    productGrid.innerHTML='';
+    items.forEach(p=>{
+      const div = document.createElement('div');
+      div.className='card';
+      div.innerHTML = `
+        <img class="product-img" src="${p.img}" alt="${p.title}" />
+        <h4 style="margin:10px 0">${p.title}</h4>
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <div class="price">${p.price}</div>
+          <button style="padding:8px 10px;border-radius:8px;border:none;background:var(--accent);color:#fff">Add</button>
+        </div>
+      `;
+      productGrid.appendChild(div);
+    });
+  }
+  renderProducts(defaultProducts);
+
+  // Customizer controls
+  document.getElementById('applyBtn').addEventListener('click', ()=>{
+    const title = document.getElementById('inputTitle').value;
+    const tag = document.getElementById('inputTag').value;
+    const accent = document.getElementById('inputAccent').value || '#ff6b6b';
+    document.getElementById('siteTitle').textContent = title;
+    document.getElementById('siteTag').textContent = tag;
+    document.documentElement.style.setProperty('--accent', accent);
+  });
+  document.getElementById('resetBtn').addEventListener('click', ()=>{
+    document.getElementById('inputTitle').value = 'Fresh styles for everyday wear';
+    document.getElementById('inputTag').value = 'Modern, comfortable clothing — designed for life.';
+    document.getElementById('inputAccent').value = '#ff6b6b';
+    document.getElementById('applyBtn').click();
+  });
+
+  // dynamic year
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
